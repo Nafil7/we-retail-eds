@@ -1,0 +1,8 @@
+{
+  "mappings": [
+    "/content/we-retail/us/en/:/"
+  ],
+  "includes": [
+    "/content/we-retail/us/en/"
+  ]
+}
