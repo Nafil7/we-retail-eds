@@ -1,19 +1,14 @@
 .cards > ul {
-  list-style: none;
+  display: grid;
+  gap: 24px;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(257px, 1fr));
-  gap: 24px;
+  list-style: none;
 }
 
 .cards > ul > li {
-  border: 1px solid #dadada;
-  background-color: var(--background-color);
-}
-
-.cards .cards-card-body {
-  margin: 16px;
+  position: relative;
+  background-color: #f2f2f2;
 }
 
 .cards .cards-card-image {
@@ -22,6 +17,44 @@
 
 .cards > ul > li img {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 2;
   object-fit: cover;
+}
+
+.cards .cards-card-body {
+  padding: 18px 20px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.cards .cards-card-body p {
+  margin: 0;
+}
+
+.cards .cards-card-body a:any-link {
+  color: #000;
+}
+
+/* the whole card opens the story, as on the source site */
+.cards .cards-card-body p:first-child a::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.cards .cards-card-date {
+  display: none;
+}
+
+@media (width >= 600px) {
+  .cards > ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (width >= 900px) {
+  .cards > ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }

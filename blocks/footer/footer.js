@@ -1,20 +1,21 @@
-import { getMetadata } from '../../scripts/aem.js';
-import { loadFragment } from '../fragment/fragment.js';
+import { buildNavList } from '../../scripts/site-nav.js';
 
 /**
- * loads and decorates the footer
+ * We.Retail footer: logo, main menu, copyright and a back-to-top button.
  * @param {Element} block The footer block element
  */
-export default async function decorate(block) {
-  // load footer as fragment
-  const footerMeta = getMetadata('footer');
-  const footerPath = footerMeta ? new URL(footerMeta, window.location).pathname : '/footer';
-  const fragment = await loadFragment(footerPath);
-
-  // decorate footer DOM
-  block.textContent = '';
-  const footer = document.createElement('div');
-  while (fragment.firstElementChild) footer.append(fragment.firstElementChild);
-
-  block.append(footer);
+export default function decorate(block) {
+  block.innerHTML = `
+    <div class="footer-top">
+      <a class="footer-logo" href="/" aria-label="We.Retail home">WE.<strong>RETAIL</strong></a>
+    </div>
+    <div class="footer-legal">
+      <p>&copy; ${new Date().getFullYear()} All rights reserved</p>
+      <p>Terms of use &amp; privacy policy</p>
+    </div>
+    <button type="button" class="footer-to-top"><span>Ride to the top</span><span aria-hidden="true">&uarr;</span></button>`;
+  block.querySelector('.footer-top').append(buildNavList('footer-menu'));
+  block.querySelector('.footer-to-top').addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
 }

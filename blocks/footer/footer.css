@@ -1,20 +1,108 @@
 footer {
-  background-color: var(--light-color);
-  font-size: var(--body-font-size-xs);
+  margin-top: 60px;
+  background-color: #1a1a1a;
+  color: #fff;
 }
 
-footer .footer > div {
+footer .footer {
+  box-sizing: border-box;
+  max-width: 1224px;
   margin: auto;
-  max-width: 1200px;
-  padding: 40px 24px 24px;
+  padding: 28px 24px 0;
+  text-align: center;
 }
 
-footer .footer p {
+.footer .footer-logo:any-link {
+  color: #fff;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  line-height: 48px;
+  text-decoration: none;
+}
+
+.footer .footer-logo strong {
+  color: var(--link-color);
+}
+
+.footer .footer-menu {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer .footer-menu a:any-link {
+  display: block;
+  padding: 12px 18px;
+  color: #fff;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.footer .footer-menu a:hover,
+.footer .footer-menu a[aria-current] {
+  color: var(--link-color);
+}
+
+.footer .footer-legal {
+  margin: 28px 0 36px;
+  border-top: 1px solid rgb(255 255 255 / 5%);
+  padding-top: 40px;
+  color: rgb(255 255 255 / 40%);
+  font-size: 14px;
+  line-height: 24px;
+  text-transform: uppercase;
+}
+
+.footer .footer-legal p {
   margin: 0;
 }
 
-@media (width >= 900px) {
-  footer .footer > div {
-    padding: 40px 32px 24px;
+.footer .footer-to-top {
+  display: inline-flex;
+  gap: 2px;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.footer .footer-to-top span {
+  padding: 8px 20px 9px;
+  background-color: var(--link-color);
+}
+
+.footer .footer-to-top span + span {
+  padding: 8px 15px 9px;
+}
+
+.footer .footer-to-top:hover span {
+  background-color: var(--link-hover-color);
+}
+
+@media (width >= 1000px) {
+  footer {
+    margin-top: 20px;
+  }
+
+  .footer .footer-top {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 0 0 51px;
+  }
+
+  .footer .footer-menu {
+    display: flex;
+    gap: 28px;
+  }
+
+  .footer .footer-legal {
+    max-width: 962px;
+    margin: 28px auto 36px;
   }
 }
