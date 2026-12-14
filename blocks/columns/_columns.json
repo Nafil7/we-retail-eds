@@ -33,6 +33,26 @@
           "name": "rows",
           "value": "",
           "label": "Rows"
+        },
+        {
+          "component": "multiselect",
+          "name": "classes",
+          "label": "Options",
+          "options": [
+            {
+              "name": "Text on the picture",
+              "value": "overlay"
+            },
+            {
+              "name": "Centered text",
+              "value": "centered"
+            },
+            {
+              "name": "Narrow table",
+              "value": "compact"
+            }
+          ],
+          "multi": true
         }
       ]
     }

@@ -1,0 +1,79 @@
+/*
+ * The look of this site: colours, fonts and sizes measured on the original pages.
+ * Made by the migration tool. You can edit it; the tool replaces it only with --update-theme.
+ */
+:root {
+  --text-color: #272727;
+  --link-color: #ed1c24;
+  --body-font-family: "proxima-nova", roboto, roboto-fallback, sans-serif;
+  --button-background: #ed1c24;
+  --button-color: #fff;
+  --button-border: 1px solid transparent;
+  --button-radius: 0px;
+  --button-weight: 700;
+  --button-transform: uppercase;
+  --button-arrow: "→";
+  --overlay-text-color: #fff;
+  --overlay-text-transform: uppercase;
+  --card-background: #f2f2f2;
+  --h1-weight: 900;
+  --h1-transform: uppercase;
+  --h1-color: #272727;
+  --h2-weight: 700;
+  --h2-transform: uppercase;
+  --h2-color: #272727;
+  --card-title-weight: 700;
+  --card-title-transform: none;
+  --card-title-color: #000;
+  --plain-card-title-weight: 700;
+  --plain-card-title-transform: none;
+  --plain-card-title-color: #272727;
+  --plain-card-line-1-color: #999;
+  --plain-card-line-2-color: #272727;
+  --icon-card-title-weight: 600;
+  --icon-card-title-transform: uppercase;
+  --icon-card-title-color: #272727;
+  --icon-card-line-1-color: #a7a7a7;
+  --overlay-title-weight: 900;
+  --overlay-title-transform: uppercase;
+  --overlay-title-color: #fff;
+  --hero-title-weight: 900;
+  --hero-title-transform: uppercase;
+  --hero-title-color: #fff;
+  --body-font-size-m: 14px;
+  --body-line-height: 24px;
+  --h1-size: min(48px, 8vw);
+  --h2-size: 28px;
+  --button-size: 16px;
+  --button-padding: 8px 20px 8px 20px;
+  --button-height: 42px;
+}
+
+@media (width >= 900px) {
+  :root {
+    --content-width: 1152px;
+    --card-padding: 20px;
+    --card-gap: 24px;
+    --card-title-size: 18px;
+    --plain-card-gap: 0px;
+    --plain-card-title-size: 18px;
+    --plain-card-line-1-size: 14px;
+    --plain-card-line-2-size: 18px;
+    --plain-card-picture-width: 176px;
+    --plain-card-picture-height: 176px;
+    --icon-card-gap: 0px;
+    --icon-card-title-size: 18px;
+    --icon-card-line-1-size: 14px;
+    --icon-card-picture-width: 36px;
+    --icon-card-picture-height: 36px;
+    --overlay-ratio: 1.778;
+    --overlay-title-size: 28px;
+    --overlay-text-size: 24px;
+    --overlay-title-top: 10.3%;
+    --overlay-padding: 20px;
+    --overlay-button-bottom: 20px;
+    --hero-height: 460px;
+    --hero-title-size: 48px;
+    --hero-text-size: 24px;
+  }
+}

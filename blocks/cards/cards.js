@@ -1,6 +1,26 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
 
+/** Option "slideshow": one card at a time, with dots to choose. */
+function addDots(block, ul) {
+  const dots = document.createElement('div');
+  dots.className = 'cards-dots';
+  [...ul.children].forEach((li, i) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.setAttribute('aria-label', `${i + 1} / ${ul.children.length}`);
+    dot.setAttribute('aria-current', String(i === 0));
+    dot.addEventListener('click', () => ul.scrollTo({ left: li.offsetLeft - ul.offsetLeft, behavior: 'smooth' }));
+    dots.append(dot);
+  });
+  ul.tabIndex = 0;
+  ul.addEventListener('scroll', () => {
+    const now = Math.round(ul.scrollLeft / ul.clientWidth);
+    [...dots.children].forEach((dot, i) => dot.setAttribute('aria-current', String(i === now)));
+  }, { passive: true });
+  block.append(dots);
+}
+
 export default function decorate(block) {
   /* change to ul, li */
   const ul = document.createElement('ul');
@@ -24,4 +44,5 @@ export default function decorate(block) {
     img.closest('picture').replaceWith(optimizedPic);
   });
   block.replaceChildren(ul);
+  if (block.classList.contains('slideshow')) addDots(block, ul);
 }

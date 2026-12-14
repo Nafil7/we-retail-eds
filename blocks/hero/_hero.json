@@ -40,6 +40,22 @@
           "value": "",
           "label": "Text",
           "valueType": "string"
+        },
+        {
+          "component": "multiselect",
+          "name": "classes",
+          "label": "Options",
+          "options": [
+            {
+              "name": "Width of the content",
+              "value": "contained"
+            },
+            {
+              "name": "Centered text",
+              "value": "centered"
+            }
+          ],
+          "multi": true
         }
       ]
     }

@@ -136,8 +136,65 @@
           {
             "name": "Highlight",
             "value": "highlight"
+          },
+          {
+            "name": "Center titles and buttons",
+            "value": "center"
           }
         ]
+      }
+    ]
+  },
+  {
+    "id": "cards",
+    "fields": [
+      {
+        "component": "multiselect",
+        "name": "classes",
+        "label": "Options",
+        "options": [
+          {
+            "name": "2 in a row",
+            "value": "up-2"
+          },
+          {
+            "name": "4 in a row",
+            "value": "up-4"
+          },
+          {
+            "name": "5 in a row",
+            "value": "up-5"
+          },
+          {
+            "name": "6 in a row",
+            "value": "up-6"
+          },
+          {
+            "name": "Text on the picture",
+            "value": "overlay"
+          },
+          {
+            "name": "No background",
+            "value": "plain"
+          },
+          {
+            "name": "Centered text",
+            "value": "centered"
+          },
+          {
+            "name": "Show whole pictures",
+            "value": "fit"
+          },
+          {
+            "name": "Small pictures (icons)",
+            "value": "icons"
+          },
+          {
+            "name": "Slideshow",
+            "value": "slideshow"
+          }
+        ],
+        "multi": true
       }
     ]
   },
@@ -176,6 +233,26 @@
         "name": "rows",
         "value": "",
         "label": "Rows"
+      },
+      {
+        "component": "multiselect",
+        "name": "classes",
+        "label": "Options",
+        "options": [
+          {
+            "name": "Text on the picture",
+            "value": "overlay"
+          },
+          {
+            "name": "Centered text",
+            "value": "centered"
+          },
+          {
+            "name": "Narrow table",
+            "value": "compact"
+          }
+        ],
+        "multi": true
       }
     ]
   },
@@ -212,6 +289,22 @@
         "value": "",
         "label": "Text",
         "valueType": "string"
+      },
+      {
+        "component": "multiselect",
+        "name": "classes",
+        "label": "Options",
+        "options": [
+          {
+            "name": "Width of the content",
+            "value": "contained"
+          },
+          {
+            "name": "Centered text",
+            "value": "centered"
+          }
+        ],
+        "multi": true
       }
     ]
   }

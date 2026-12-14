@@ -79,7 +79,7 @@ body {
   color: var(--text-color);
   font-family: var(--body-font-family);
   font-size: var(--body-font-size-m);
-  line-height: 1.6;
+  line-height: var(--body-line-height, 1.6);
 }
 
 body.appear {
@@ -109,17 +109,51 @@ h6 {
   margin-top: 0.8em;
   margin-bottom: 0.25em;
   font-family: var(--heading-font-family);
-  font-weight: 600;
   line-height: 1.25;
   scroll-margin: 40px;
 }
 
-h1 { font-size: var(--heading-font-size-xxl); }
-h2 { font-size: var(--heading-font-size-xl); }
-h3 { font-size: var(--heading-font-size-l); }
-h4 { font-size: var(--heading-font-size-m); }
-h5 { font-size: var(--heading-font-size-s); }
-h6 { font-size: var(--heading-font-size-xs); }
+h1 {
+  color: var(--h1-color, inherit);
+  font-size: var(--h1-size, var(--heading-font-size-xxl));
+  font-weight: var(--h1-weight, 600);
+  text-transform: var(--h1-transform, none);
+}
+
+h2 {
+  color: var(--h2-color, inherit);
+  font-size: var(--h2-size, var(--heading-font-size-xl));
+  font-weight: var(--h2-weight, 600);
+  text-transform: var(--h2-transform, none);
+}
+
+h3 {
+  color: var(--h3-color, inherit);
+  font-size: var(--h3-size, var(--heading-font-size-l));
+  font-weight: var(--h3-weight, 600);
+  text-transform: var(--h3-transform, none);
+}
+
+h4 {
+  color: var(--h4-color, inherit);
+  font-size: var(--h4-size, var(--heading-font-size-m));
+  font-weight: var(--h4-weight, 600);
+  text-transform: var(--h4-transform, none);
+}
+
+h5 {
+  color: var(--h5-color, inherit);
+  font-size: var(--h5-size, var(--heading-font-size-s));
+  font-weight: var(--h5-weight, 600);
+  text-transform: var(--h5-transform, none);
+}
+
+h6 {
+  color: var(--h6-color, inherit);
+  font-size: var(--h6-size, var(--heading-font-size-xs));
+  font-weight: var(--h6-weight, 600);
+  text-transform: var(--h6-transform, none);
+}
 
 p,
 dl,
@@ -201,18 +235,35 @@ button.button:disabled {
 
 a.button.primary,
 button.button.primary {
-  border-color: var(--text-color);
-  background-color: var(--text-color);
-  color: var(--background-color);
+  border: var(--button-border, 2px solid var(--text-color));
+  border-radius: var(--button-radius, 2.4em);
+  min-height: var(--button-height, 0);
+  padding: var(--button-padding, 0.5em 1.2em);
+  background-color: var(--button-background, var(--text-color));
+  color: var(--button-color, var(--background-color));
+  font-size: var(--button-size, inherit);
+  font-weight: var(--button-weight, 500);
+  text-transform: var(--button-transform, none);
+}
+
+/* sites with an arrow box behind their buttons set --button-arrow */
+a.button.primary::after {
+  content: var(--button-arrow, none);
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  margin: -8px -20px -8px 20px;
+  border-left: 2px solid var(--background-color);
+  padding: 0 13px;
 }
 
 a.button.primary:hover,
 a.button.primary:focus-visible,
 button.button.primary:hover,
 button.button.primary:focus-visible {
-  border-color: var(--dark-color);
-  background-color: var(--dark-color);
-  color: var(--light-color);
+  background-color: var(--button-background, var(--dark-color));
+  color: var(--button-color, var(--light-color));
+  filter: brightness(85%);
 }
 
 a.button.primary[aria-disabled="true"],
@@ -303,7 +354,7 @@ main > .section {
 }
 
 main > .section > div {
-  max-width: 1152px;
+  max-width: var(--content-width, 1152px);
   margin: auto;
   padding: 0 24px;
 }
@@ -320,9 +371,48 @@ main > .section:first-of-type {
 }
 
 /* section metadata */
+main .section.center > .default-content-wrapper {
+  text-align: center;
+}
+
+main > .section > .default-content-wrapper > :is(h1, h2, h3):not(:first-child) {
+  margin-top: 2em;
+}
+
+main > .section > div + div {
+  margin-top: 40px;
+}
+
 main .section.light,
 main .section.highlight {
   background-color: var(--light-color);
   margin: 0;
   padding: 40px 0;
+}
+
+/* text on a picture: the title near the top, the button at the bottom */
+main .section :is(.overlay, .hero.contained) :is(h1, h2, h3, h4, h5, h6) {
+  position: relative;
+  margin: var(--overlay-title-top, 0) 0 0;
+  line-height: 1.15;
+  color: var(--overlay-title-color, #fff);
+  font-size: var(--overlay-title-size, var(--heading-font-size-l));
+  font-weight: var(--overlay-title-weight, 700);
+  text-transform: var(--overlay-title-transform, none);
+}
+
+main .section :is(.overlay, .hero.contained) :is(h1, h2, h3, h4, h5, h6) a:any-link {
+  color: inherit;
+}
+
+main .section :is(.overlay, .hero.contained) p:not(:has(picture)) {
+  position: relative;
+  margin: 8px 0 0;
+  color: var(--overlay-text-color, var(--overlay-title-color, #fff));
+  font-size: var(--overlay-text-size, inherit);
+  text-transform: var(--overlay-text-transform, none);
+}
+
+main .section :is(.overlay, .hero.contained) p.button-wrapper {
+  margin: auto 0 0;
 }

@@ -1,6 +1,50 @@
+/*
+ * Three looks share this code. Each takes its colours and sizes from the theme file
+ * (styles/theme.css): --card-*, --plain-card-* and --icon-card-*.
+ */
+.cards {
+  --gap: var(--card-gap, 24px);
+  --title-color: var(--card-title-color, #000);
+  --title-size: var(--card-title-size, 18px);
+  --title-weight: var(--card-title-weight, 700);
+  --title-transform: var(--card-title-transform, none);
+  --line-1-color: var(--card-line-1-color, inherit);
+  --line-1-size: var(--card-line-1-size, var(--body-font-size-s));
+  --line-2-color: var(--card-line-2-color, inherit);
+  --line-2-size: var(--card-line-2-size, var(--body-font-size-s));
+}
+
+.cards.plain {
+  --gap: var(--plain-card-gap, 24px);
+  --title-color: var(--plain-card-title-color, inherit);
+  --title-size: var(--plain-card-title-size, 18px);
+  --title-weight: var(--plain-card-title-weight, 700);
+  --title-transform: var(--plain-card-title-transform, none);
+  --line-1-color: var(--plain-card-line-1-color, inherit);
+  --line-1-size: var(--plain-card-line-1-size, var(--body-font-size-s));
+  --line-2-color: var(--plain-card-line-2-color, inherit);
+  --line-2-size: var(--plain-card-line-2-size, var(--body-font-size-s));
+  --picture-width: var(--plain-card-picture-width, 100%);
+  --picture-height: var(--plain-card-picture-height, 240px);
+}
+
+.cards.icons {
+  --gap: var(--icon-card-gap, 24px);
+  --title-color: var(--icon-card-title-color, inherit);
+  --title-size: var(--icon-card-title-size, 18px);
+  --title-weight: var(--icon-card-title-weight, 700);
+  --title-transform: var(--icon-card-title-transform, none);
+  --line-1-color: var(--icon-card-line-1-color, inherit);
+  --line-1-size: var(--icon-card-line-1-size, var(--body-font-size-s));
+  --line-2-color: var(--icon-card-line-2-color, inherit);
+  --line-2-size: var(--icon-card-line-2-size, var(--body-font-size-s));
+  --picture-width: var(--icon-card-picture-width, 100%);
+  --picture-height: var(--icon-card-picture-height, 48px);
+}
+
 .cards > ul {
   display: grid;
-  gap: 24px;
+  gap: var(--gap);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -8,7 +52,7 @@
 
 .cards > ul > li {
   position: relative;
-  background-color: #f2f2f2;
+  background-color: var(--card-background, #f2f2f2);
 }
 
 .cards .cards-card-image {
@@ -22,9 +66,9 @@
 }
 
 .cards .cards-card-body {
-  padding: 18px 20px;
-  font-size: 18px;
-  font-weight: 700;
+  padding: 18px var(--card-padding, 20px);
+  font-size: var(--title-size);
+  font-weight: var(--title-weight);
   line-height: 24px;
 }
 
@@ -32,12 +76,34 @@
   margin: 0;
 }
 
-.cards .cards-card-body a:any-link {
-  color: #000;
+.cards .cards-card-body a:not(.button) {
+  color: var(--title-color);
+}
+
+/* titles written as headings look like the other card titles */
+.cards .cards-card-body :is(h2, h3, h4, h5, h6) {
+  margin: 0;
+  color: var(--title-color);
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  text-transform: var(--title-transform);
+}
+
+.cards .cards-card-body :is(h2, h3, h4, h5, h6) ~ p {
+  color: var(--line-1-color);
+  font-size: var(--line-1-size);
+  font-weight: 400;
+}
+
+.cards .cards-card-body :is(h2, h3, h4, h5, h6) ~ p ~ p {
+  margin-top: 8px;
+  color: var(--line-2-color);
+  font-size: var(--line-2-size);
 }
 
 /* the whole card opens the story, as on the source site */
-.cards .cards-card-body p:first-child a::after {
+.cards .cards-card-body :is(p, h2, h3, h4, h5, h6):first-child > a:not(.button)::after {
   position: absolute;
   inset: 0;
   content: '';
@@ -47,6 +113,97 @@
   display: none;
 }
 
+/* option: no background */
+.cards.plain > ul > li {
+  background: none;
+}
+
+.cards.plain .cards-card-body {
+  padding: 8px 10px;
+}
+
+/* option: centered text */
+.cards.centered > ul > li {
+  text-align: center;
+}
+
+/* option: whole pictures; text lines up at the bottom */
+.cards.fit > ul {
+  align-items: end;
+}
+
+.cards.fit > ul > li img {
+  width: auto;
+  max-width: min(100%, var(--picture-width, 100%));
+  max-height: var(--picture-height, none);
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+
+/* option: text on the picture */
+.cards.overlay > ul > li {
+  display: grid;
+  background: none;
+}
+
+.cards.overlay > ul > li > div {
+  grid-area: 1 / 1;
+}
+
+.cards.overlay > ul > li img {
+  height: 100%;
+  aspect-ratio: var(--overlay-ratio, 4 / 3);
+}
+
+.cards.overlay .cards-card-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 20px var(--overlay-padding, 20px) var(--overlay-button-bottom, 20px);
+}
+
+/* option: slideshow */
+.cards.slideshow > ul {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.cards.slideshow > ul > li {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+}
+
+.cards .cards-dots {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  padding: 24px 0;
+}
+
+.cards .cards-dots button {
+  width: 24px;
+  height: 24px;
+  border: 7px solid transparent;
+  border-radius: 50%;
+  padding: 0;
+  background: var(--text-color) padding-box;
+  opacity: 0.55;
+  cursor: pointer;
+}
+
+.cards .cards-dots button[aria-current='true'] {
+  opacity: 1;
+}
+
+/* number of cards in a row, set by the up-N options */
+.cards.up-2 { --cards-in-row: 2; }
+.cards.up-4 { --cards-in-row: 4; }
+.cards.up-5 { --cards-in-row: 5; }
+.cards.up-6 { --cards-in-row: 6; }
+
 @media (width >= 600px) {
   .cards > ul {
     grid-template-columns: repeat(2, 1fr);
@@ -55,6 +212,6 @@
 
 @media (width >= 900px) {
   .cards > ul {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(var(--cards-in-row, 3), 1fr);
   }
 }
