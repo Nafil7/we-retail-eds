@@ -39,7 +39,7 @@
   --heading-font-size-xs: 22px;
 
   /* nav height */
-  --nav-height: 40px;
+  --nav-height: 60px;
 }
 
 /* fallback fonts */
@@ -84,6 +84,16 @@ body {
 
 body.appear {
   display: block;
+}
+
+/* icons take the colour of the text beside them */
+.icon[style*="--icon"] {
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  background-color: currentcolor;
+  vertical-align: -0.15em;
+  mask: var(--icon) center / contain no-repeat;
 }
 
 header {
@@ -359,14 +369,26 @@ main > .section > div {
   padding: 0 24px;
 }
 
-/* pages without a banner start below the floating menu */
+/* pages without a banner start below a menu that floats over the banner */
 main > .section:first-of-type {
-  margin-top: 140px;
+  margin-top: calc(var(--header-below, 0px) + 10px);
 }
 
 @media (width >= 900px) {
   main > .section > div {
+    position: relative;
+
+    /* content that stands right or left of the middle, for example beside a side menu */
+    left: clamp(
+      calc(-1 * max(0px, (100% - var(--content-width, 1152px) - 64px) / 2)),
+      var(--content-shift, 0px),
+      max(0px, (100% - var(--content-width, 1152px) - 64px) / 2)
+    );
     padding: 0 32px;
+  }
+
+  main > .section.hero-container > .hero-wrapper {
+    left: 0;
   }
 }
 

@@ -37,6 +37,34 @@
             {
               "name": "Center titles and buttons",
               "value": "center"
+            },
+            {
+              "name": "Logo (menu and footer pages)",
+              "value": "brand"
+            },
+            {
+              "name": "Menu (menu and footer pages)",
+              "value": "menu"
+            },
+            {
+              "name": "Beside the menu (menu page)",
+              "value": "tools"
+            },
+            {
+              "name": "Line above the menu (menu page)",
+              "value": "strip"
+            },
+            {
+              "name": "Side menu",
+              "value": "side"
+            },
+            {
+              "name": "Next to the part before it (footer page)",
+              "value": "beside"
+            },
+            {
+              "name": "Align right",
+              "value": "right"
             }
           ]
         }
@@ -54,6 +82,7 @@
         "hero",
         "cards",
         "columns",
+        "tabs",
         "fragment"
       ]
     }

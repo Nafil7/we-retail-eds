@@ -1,108 +1,122 @@
+/* All colours and sizes come from styles/theme.css (--footer-...). */
 footer {
-  margin-top: 60px;
-  background-color: #1a1a1a;
-  color: #fff;
+  margin-top: var(--footer-space, 40px);
+  background-color: var(--footer-background, var(--light-color));
+  color: var(--footer-text-color, var(--text-color));
 }
 
 footer .footer {
+  display: grid;
+  gap: 28px;
   box-sizing: border-box;
-  max-width: 1224px;
+  max-width: calc(var(--footer-width, 1200px) + 48px);
   margin: auto;
-  padding: 28px 24px 0;
-  text-align: center;
+  padding: var(--footer-above, 28px) 24px 0;
+  font-size: var(--footer-text-size, 16px);
+  font-weight: var(--footer-text-weight, 400);
+  letter-spacing: var(--footer-text-spacing, normal);
+  line-height: 24px;
+  text-transform: var(--footer-text-transform, none);
 }
 
-.footer .footer-logo:any-link {
-  color: #fff;
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: 4px;
-  line-height: 48px;
-  text-decoration: none;
+.footer p {
+  margin: 0;
 }
 
-.footer .footer-logo strong {
-  color: var(--link-color);
-}
-
-.footer .footer-menu {
+.footer ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.footer .footer-menu a:any-link {
+.footer .center {
+  text-align: center;
+}
+
+.footer .right {
+  text-align: right;
+}
+
+.footer .brand {
+  color: var(--footer-brand-color, inherit);
+  font-size: var(--footer-brand-size, inherit);
+  font-weight: var(--footer-brand-weight, 700);
+  letter-spacing: var(--footer-brand-spacing, normal);
+  line-height: 2;
+  text-transform: var(--footer-brand-transform, none);
+}
+
+.footer .brand a:any-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.footer .brand strong {
+  color: var(--footer-brand-accent, inherit);
+  font-weight: inherit;
+}
+
+.footer .brand img {
+  width: var(--footer-brand-picture, auto);
+  height: auto;
+}
+
+.footer .menu {
+  font-size: var(--footer-menu-size, inherit);
+  font-weight: var(--footer-menu-weight, inherit);
+  letter-spacing: var(--footer-menu-spacing, normal);
+  text-transform: var(--footer-menu-transform, none);
+}
+
+.footer .menu a:any-link {
   display: block;
-  padding: 12px 18px;
-  color: #fff;
-  font-size: 16px;
-  line-height: 24px;
+  padding: 12px 0;
+  color: var(--footer-menu-color, inherit);
 }
 
-.footer .footer-menu a:hover,
-.footer .footer-menu a[aria-current] {
-  color: var(--link-color);
+.footer .menu a:hover,
+.footer .menu a[aria-current] {
+  color: var(--header-menu-here, var(--link-color));
 }
 
-.footer .footer-legal {
-  margin: 28px 0 36px;
-  border-top: 1px solid rgb(255 255 255 / 5%);
-  padding-top: 40px;
-  color: rgb(255 255 255 / 40%);
-  font-size: 14px;
-  line-height: 24px;
-  text-transform: uppercase;
-}
-
-.footer .footer-legal p {
-  margin: 0;
-}
-
-.footer .footer-to-top {
-  display: inline-flex;
-  gap: 2px;
-  border: 0;
-  padding: 0;
-  background: none;
-  color: #fff;
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 24px;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-
-.footer .footer-to-top span {
-  padding: 8px 20px 9px;
-  background-color: var(--link-color);
-}
-
-.footer .footer-to-top span + span {
-  padding: 8px 15px 9px;
-}
-
-.footer .footer-to-top:hover span {
-  background-color: var(--link-hover-color);
+/* "back to top" buttons point up on sites whose buttons have an arrow */
+.footer a.button[href$="#top"] {
+  --button-arrow: var(--footer-button-arrow, none);
 }
 
 @media (width >= 1000px) {
-  footer {
-    margin-top: 20px;
+  footer .footer {
+    position: relative;
+
+    /* a footer that stands right or left of the middle, for example beside a side menu */
+    left: clamp(
+      calc(-1 * max(0px, (100% - var(--footer-width, 1200px) - 48px) / 2)),
+      var(--footer-shift, 0px),
+      max(0px, (100% - var(--footer-width, 1200px) - 48px) / 2)
+    );
+    gap: var(--footer-row-gap, 28px);
   }
 
-  .footer .footer-top {
+  .footer .footer-row {
     display: flex;
     justify-content: space-between;
-    padding: 0 0 0 51px;
   }
 
-  .footer .footer-menu {
+  .footer .footer-row > :only-child {
+    flex: 1;
+  }
+
+  .footer .menu ul {
     display: flex;
-    gap: 28px;
+    flex-wrap: wrap;
+    gap: calc(var(--footer-menu-gap, 28px) - 2 * var(--footer-menu-padding, 0px));
   }
 
-  .footer .footer-legal {
-    max-width: 962px;
-    margin: 28px auto 36px;
+  .footer .menu a:any-link {
+    padding-inline: var(--footer-menu-padding, 0);
+  }
+
+  .footer .footer-row > .brand:first-child {
+    padding-left: var(--footer-brand-left, 0);
   }
 }

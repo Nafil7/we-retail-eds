@@ -1,21 +1,26 @@
-import { buildNavList } from '../../scripts/site-nav.js';
+import { loadMenuSections, markCurrent } from '../../scripts/menus.js';
 
 /**
- * We.Retail footer: logo, main menu, copyright and a back-to-top button.
+ * Shows the content of the "footer" page. Every section is a row;
+ * a section with the style "beside" stands next to the one before it.
  * @param {Element} block The footer block element
  */
-export default function decorate(block) {
-  block.innerHTML = `
-    <div class="footer-top">
-      <a class="footer-logo" href="/" aria-label="We.Retail home">WE.<strong>RETAIL</strong></a>
-    </div>
-    <div class="footer-legal">
-      <p>&copy; ${new Date().getFullYear()} All rights reserved</p>
-      <p>Terms of use &amp; privacy policy</p>
-    </div>
-    <button type="button" class="footer-to-top"><span>Ride to the top</span><span aria-hidden="true">&uarr;</span></button>`;
-  block.querySelector('.footer-top').append(buildNavList('footer-menu'));
-  block.querySelector('.footer-to-top').addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+export default async function decorate(block) {
+  const sections = await loadMenuSections('footer');
+  block.textContent = '';
+  // A site without a footer page shows no footer at all, not an empty strip.
+  if (!sections.length) {
+    block.closest('footer')?.setAttribute('hidden', '');
+    return;
+  }
+  let row;
+  sections.forEach((section) => {
+    if (!row || !section.classList.contains('beside')) {
+      row = document.createElement('div');
+      row.className = 'footer-row';
+      block.append(row);
+    }
+    row.append(section);
   });
+  markCurrent(block);
 }

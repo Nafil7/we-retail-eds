@@ -1,0 +1,42 @@
+/* All colours and sizes come from styles/theme.css (--tabs-...). */
+.tabs .tabs-list {
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: var(--tabs-line, 1px solid var(--light-color));
+}
+
+.tabs .tabs-tab {
+  min-height: var(--tabs-height, 40px);
+  margin: 0 0 -1px;
+  border: 0;
+  border-bottom: var(--tabs-tab-line, 2px solid transparent);
+  border-radius: 0;
+  padding: 0 var(--tabs-padding, 16px);
+  background: var(--tabs-background, none);
+  color: var(--tabs-color, inherit);
+  font: inherit;
+  font-size: var(--tabs-size, inherit);
+  font-weight: var(--tabs-weight, inherit);
+  letter-spacing: var(--tabs-spacing, normal);
+  text-transform: var(--tabs-transform, none);
+  cursor: pointer;
+}
+
+.tabs .tabs-tab[aria-selected="true"] {
+  border-bottom: var(--tabs-here-line, 2px solid currentcolor);
+  background: var(--tabs-here-background, var(--tabs-background, none));
+  color: var(--tabs-here-color, var(--link-color));
+}
+
+.tabs .tabs-tab:focus-visible {
+  outline: 2px solid var(--link-color);
+  outline-offset: -2px;
+}
+
+.tabs .tabs-panel {
+  padding-top: 16px;
+}
+
+.tabs .tabs-panel > div > :first-child {
+  margin-top: 0;
+}

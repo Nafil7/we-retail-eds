@@ -140,6 +140,34 @@
           {
             "name": "Center titles and buttons",
             "value": "center"
+          },
+          {
+            "name": "Logo (menu and footer pages)",
+            "value": "brand"
+          },
+          {
+            "name": "Menu (menu and footer pages)",
+            "value": "menu"
+          },
+          {
+            "name": "Beside the menu (menu page)",
+            "value": "tools"
+          },
+          {
+            "name": "Line above the menu (menu page)",
+            "value": "strip"
+          },
+          {
+            "name": "Side menu",
+            "value": "side"
+          },
+          {
+            "name": "Next to the part before it (footer page)",
+            "value": "beside"
+          },
+          {
+            "name": "Align right",
+            "value": "right"
           }
         ]
       }
@@ -305,6 +333,23 @@
           }
         ],
         "multi": true
+      }
+    ]
+  },
+  {
+    "id": "tab",
+    "fields": [
+      {
+        "component": "text",
+        "name": "title",
+        "label": "Tab name",
+        "valueType": "string"
+      },
+      {
+        "component": "richtext",
+        "name": "content",
+        "label": "Content",
+        "valueType": "string"
       }
     ]
   }

@@ -16,6 +16,15 @@
   --overlay-text-color: #fff;
   --overlay-text-transform: uppercase;
   --card-background: #f2f2f2;
+  --tabs-size: 30px;
+  --tabs-weight: 500;
+  --tabs-transform: none;
+  --tabs-color: #272727;
+  --tabs-here-color: #272727;
+  --tabs-here-line: 1px solid #272727;
+  --tabs-tab-line: 1px solid transparent;
+  --tabs-height: 43px;
+  --tabs-padding: 16px;
   --h1-weight: 900;
   --h1-transform: uppercase;
   --h1-color: #272727;
@@ -47,6 +56,44 @@
   --button-size: 16px;
   --button-padding: 8px 20px 8px 20px;
   --button-height: 42px;
+  --nav-height: 40px;
+  --header-below: 60px;
+  --header-bar-top: 40px;
+  --header-strip-background: #000;
+  --header-strip-weight: 700;
+  --header-strip-transform: uppercase;
+  --header-strip-color: #fff;
+  --header-strip-size: 12px;
+  --header-background: rgb(0 0 0 / 90%);
+  --header-menu-weight: 700;
+  --header-menu-transform: uppercase;
+  --header-menu-color: #fff;
+  --header-menu-size: 12px;
+  --header-menu-here: #ed1c24;
+  --header-brand-weight: 700;
+  --header-brand-transform: uppercase;
+  --header-brand-color: #fff;
+  --header-brand-spacing: 2px;
+  --header-brand-size: 12px;
+  --header-brand-accent: #ed1c24;
+  --header-tools-background: #ed1c24;
+  --header-tools-color: #fff;
+  --footer-background: rgb(0 0 0 / 90%);
+  --footer-menu-weight: 400;
+  --footer-menu-transform: none;
+  --footer-menu-color: #fff;
+  --footer-menu-size: 16px;
+  --footer-text-weight: 400;
+  --footer-text-transform: uppercase;
+  --footer-text-color: #757575;
+  --footer-text-size: 14px;
+  --footer-brand-weight: 700;
+  --footer-brand-transform: uppercase;
+  --footer-brand-color: #fff;
+  --footer-brand-spacing: 4px;
+  --footer-brand-size: 24px;
+  --footer-brand-accent: #ed1c24;
+  --footer-button-arrow: "↑";
 }
 
 @media (width >= 900px) {
@@ -75,5 +122,25 @@
     --hero-height: 460px;
     --hero-title-size: 48px;
     --hero-text-size: 24px;
+    --nav-height: 40px;
+    --header-below: 100px;
+    --header-bar-top: 80px;
+    --header-strip-height: 40px;
+    --header-strip-side: 12px;
+    --header-strip-padding: 10px;
+    --header-bar-height: 60px;
+    --header-bar-width: 1224px;
+    --header-bar-shift: 24px;
+    --header-menu-start: 194px;
+    --header-menu-padding: 20px;
+    --header-brand-left: 42px;
+    --header-tools-width: 60px;
+    --header-tools-icon: 16px;
+    --header-tools-gap: 2px;
+    --footer-width: 1200px;
+    --footer-row-gap: 58px;
+    --footer-menu-gap: 64px;
+    --footer-menu-padding: 32px;
+    --footer-brand-left: 63px;
   }
 }

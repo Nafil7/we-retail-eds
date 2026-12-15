@@ -15,6 +15,7 @@
       "hero",
       "cards",
       "columns",
+      "tabs",
       "fragment"
     ]
   },
@@ -37,6 +38,12 @@
       "image",
       "button",
       "title"
+    ]
+  },
+  {
+    "id": "tabs",
+    "components": [
+      "tab"
     ]
   }
 ]
