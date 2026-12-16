@@ -438,6 +438,20 @@ function wrapTextNodes(block) {
 }
 
 /**
+ * Where a block or icon is loaded from: the site's own folder (sites/<name>/) when the site has its
+ * own copy, as its site.json lists, otherwise the shared code.
+ * @param {string} kind 'blocks' or 'icons'
+ * @param {string} name block or icon name
+ * @returns {string} base path
+ */
+export function siteCodePath(kind, name) {
+  const site = window.hlx.site || {};
+  return site.name && (site[kind] || []).includes(name)
+    ? `${window.hlx.codeBasePath}/sites/${site.name}`
+    : window.hlx.codeBasePath;
+}
+
+/**
  * Add <img> for icon, prefixed with codeBasePath and optional prefix.
  * @param {Element} [span] span element with icon classes
  * @param {string} [prefix] prefix to be added to icon src
@@ -450,7 +464,7 @@ function decorateIcon(span, prefix = '', alt = '') {
     .substring(5);
   const img = document.createElement('img');
   img.dataset.iconName = iconName;
-  img.src = `${window.hlx.codeBasePath}${prefix}/icons/${iconName}.svg`;
+  img.src = `${prefix ? `${window.hlx.codeBasePath}${prefix}` : siteCodePath('icons', iconName)}/icons/${iconName}.svg`;
   img.alt = alt;
   img.loading = 'lazy';
   img.width = 16;
@@ -552,13 +566,14 @@ async function loadBlock(block) {
   if (status !== 'loading' && status !== 'loaded') {
     block.dataset.blockStatus = 'loading';
     const { blockName } = block.dataset;
+    const base = siteCodePath('blocks', blockName);
     try {
-      const cssLoaded = loadCSS(`${window.hlx.codeBasePath}/blocks/${blockName}/${blockName}.css`);
+      const cssLoaded = loadCSS(`${base}/blocks/${blockName}/${blockName}.css`);
       const decorationComplete = new Promise((resolve) => {
         (async () => {
           try {
             const mod = await import(
-              `${window.hlx.codeBasePath}/blocks/${blockName}/${blockName}.js`
+              `${base}/blocks/${blockName}/${blockName}.js`
             );
             if (mod.default) {
               await mod.default(block);

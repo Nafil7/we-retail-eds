@@ -9,7 +9,42 @@ import {
   loadSection,
   loadSections,
   loadCSS,
+  getMetadata,
 } from './aem.js';
+
+/** A site name is a plain name, so it can never point outside the sites folder. */
+const SITE_NAME = /^[a-z0-9][a-z0-9-]{0,62}$/;
+
+/**
+ * Which site this page belongs to. Many sites share this code; each has its own look in
+ * sites/<name>/. The page says which (its "site" setting); otherwise the web address does
+ * (branch--site--owner.aem.page); otherwise the shared look is used.
+ * @returns {string|null} site name
+ */
+export function siteName() {
+  const mark = getMetadata('site').toLowerCase();
+  if (SITE_NAME.test(mark)) return mark;
+  const host = window.location.hostname.match(/^[^.]+?--([a-z0-9-]+?)--[a-z0-9-]+\.aem\.(?:page|live)$/);
+  return host && SITE_NAME.test(host[1]) ? host[1] : null;
+}
+
+/**
+ * Read the site's site.json and load its theme. A site without a folder keeps the shared look.
+ */
+async function loadSite() {
+  const name = siteName();
+  if (!name) return;
+  try {
+    const res = await fetch(`${window.hlx.codeBasePath}/sites/${name}/site.json`);
+    if (!res.ok) return;
+    const site = await res.json();
+    window.hlx.site = { ...site, name };
+    document.documentElement.dataset.site = name;
+    if (site.theme) await loadCSS(`${window.hlx.codeBasePath}/sites/${name}/theme.css`);
+  } catch (e) {
+    // the shared look stays
+  }
+}
 
 /**
  * Moves all the attributes from a given elmenet to another given element.
@@ -50,6 +85,7 @@ export function moveInstrumentation(from, to) {
  */
 async function loadFonts() {
   await loadCSS(`${window.hlx.codeBasePath}/styles/fonts.css`);
+  if (window.hlx.site?.fonts) await loadCSS(`${window.hlx.codeBasePath}/sites/${window.hlx.site.name}/fonts.css`);
   try {
     if (!window.location.hostname.includes('localhost')) sessionStorage.setItem('fonts-loaded', 'true');
   } catch (e) {
@@ -129,6 +165,8 @@ export function decorateMain(main) {
 async function loadEager(doc) {
   document.documentElement.lang = 'en';
   decorateTemplateAndTheme();
+  // The site's own look loads before the page is shown, so it never flashes the shared look.
+  await loadSite();
   const main = doc.querySelector('main');
   if (main) {
     decorateMain(main);
